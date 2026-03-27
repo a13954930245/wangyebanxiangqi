@@ -1,0 +1,104 @@
+body{  font-size: 12px; line-height: 150%; text-align:center}
+.chess_box,.menu_dy,.menu_qj{ display:none}
+.menu_box{ display:none1; width:316px; height:232px; padding-top:190px; background:url(../img/init_bg.png); margin:60px auto 0;}
+.menu_box a{ width:214px; height:46px; text-align:center; line-height:46px; background:url(../img/btn_bg.png) center 0 no-repeat; display:block; margin:10px 0 10px 45px; font: normal 18px/46px"�?�???�?"; color:#FF8A00; cursor:pointer; }
+.menu_box a:hover{ background: url(../img/btn_bg.png) center -46px no-repeat; color: #FFA433;}
+.menu_info{ background:#463521; color:#FFF; padding:5px 10px; line-height:190%; text-align:left; width:194px;margin:10px 0 10px 45px;}
+.menu_fh{ background:url(../img/btn_fh.png); width:14px; height:14px; float:right; cursor:pointer}
+.bn_box input{font: normal 14px/46px"�?�???�?"; margin:3px 5px 0; padding:2px; width:100px }
+
+/* AI提示功能样式 */
+.ai_hint_info {
+    position: absolute;
+    top: 10px;
+    right: 10px;
+    background: rgba(70, 53, 33, 0.9);
+    color: #FFF;
+    padding: 8px 12px;
+    border-radius: 5px;
+    font-size: 12px;
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+    z-index: 100;
+    min-width: 120px;
+    text-align: left;
+}
+
+.cooldown_text {
+    color: #FF8A00;
+    font-weight: bold;
+}
+
+.hint_count {
+    color: #90EE90;
+}
+
+#aiHintBtn {
+    background: linear-gradient(to bottom, #4CAF50, #45a049);
+    color: white;
+    border: none;
+    border-radius: 4px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+#aiHintBtn:hover:not(:disabled) {
+    background: linear-gradient(to bottom, #45a049, #3d8b40);
+    transform: translateY(-1px);
+    box-shadow: 0 2px 5px rgba(0,0,0,0.3);
+}
+
+#aiHintBtn:disabled {
+    background: #888;
+    cursor: not-allowed;
+    opacity: 0.6;
+}
+
+#aiHintBtn.cooldown {
+    background: #ff6b6b;
+}
+
+.ai_hint_setting {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    margin-top: 5px;
+    padding-top: 5px;
+    border-top: 1px solid #666;
+}
+
+.ai_hint_setting input[type="checkbox"] {
+    margin: 0;
+}
+
+/* 提示高亮动画 */
+@keyframes hintPulse {
+    0% { opacity: 0.6; transform: scale(1); }
+    50% { opacity: 1; transform: scale(1.1); }
+    100% { opacity: 0.6; transform: scale(1); }
+}
+
+.hint_highlight {
+    animation: hintPulse 1s ease-in-out infinite;
+}
+
+/* 提示箭头样式 */
+.hint_arrow {
+    position: absolute;
+    pointer-events: none;
+    z-index: 50;
+}
+
+.hint_text {
+    position: absolute;
+    background: rgba(255, 138, 0, 0.95);
+    color: #000;
+    padding: 5px 10px;
+    border-radius: 4px;
+    font-size: 14px;
+    font-weight: bold;
+    pointer-events: none;
+    z-index: 51;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.3);
+}
